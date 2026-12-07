@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:f_logs/f_logs.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:sembast/sembast.dart';
 import 'package:sembast/sembast_io.dart';
 
 class AppDatabase {
@@ -47,7 +46,7 @@ class AppDatabase {
 
     // Check to see if encryption is set, then provide codec
     // else init normal db with path
-    var database;
+    Database database;
     if (FLog.getDefaultConfigurations().encryptionEnabled &&
         FLog.getDefaultConfigurations().encryptionKey.isNotEmpty) {
       // Initialize the encryption codec with a user password

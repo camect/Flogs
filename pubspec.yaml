@@ -1,22 +1,23 @@
 name: f_logs
 description: FLog provides quick &amp; simple logging solution. All logs are saved to the DB which can then be exported in files.
-version: 2.0.1
+version: 2.1.0
 homepage: https://github.com/zubairehman/Flogs
 
 environment:
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
 
   # An helper to easily exposes a value using InheritedWidget without having to write one.
-  sembast: ^3.2.0
-  path_provider: ^2.0.9
+  sembast: ^3.8.5
+  path_provider: ^2.1.5
 
   # This package provides internationalization and localization facilities, including message
   # translation, plurals and genders, date/number formatting and parsing, and bidirectional text.
-  intl: ^0.17.0
+  intl: ^0.20.2
 
   # XXTEA is a fast and secure encryption algorithm. This is a XXTEA library for Dart.
   xxtea: ^2.1.0
@@ -24,13 +25,14 @@ dependencies:
   # Tuple data structure
   # tuple: ^1.0.2
 
-  meta: ^1.7.0
-  path: ^1.8.0
-  stack_trace: ^1.10.0
+  meta: ^1.16.0
+  path: ^1.9.0
+  stack_trace: ^1.12.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://www.dartlang.org/tools/pub/pubspec

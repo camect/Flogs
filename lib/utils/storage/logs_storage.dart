@@ -15,7 +15,7 @@ class LogsStorage {
 
   // Filing methods:------------------------------------------------------------
   Future<String?> get _localPath async {
-    var directory;
+    Directory? directory;
 
     if (Platform.isIOS) {
       directory = await getApplicationDocumentsDirectory();
@@ -23,7 +23,7 @@ class LogsStorage {
       directory = await getExternalStorageDirectory();
     }
 
-    return directory.path;
+    return directory!.path;
   }
 
   Future<File> get _localFile async {
@@ -70,6 +70,6 @@ class LogsStorage {
     final file = await _localFile;
 
     // Write the file
-    return file.writeAsString('$log');
+    return file.writeAsString(log);
   }
 }

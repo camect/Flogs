@@ -40,8 +40,10 @@ Add this to your package's pubspec.yaml file:
 
 ```
 dependencies:
-  f_logs: ^1.0.x
+  f_logs: ^2.1.0
 ```
+
+Requires Flutter 3.47 or later (Dart 3.13+).
 
 **2. Install it**
 
@@ -50,10 +52,10 @@ You can install packages from the command line:
 with Flutter
 
 ```
-$ flutter packages get
+$ flutter pub get
 ```
 
-Alternatively, your editor might support flutter packages get. Check the docs for your editor to learn more.
+Alternatively, your editor might support flutter pub get. Check the docs for your editor to learn more.
 
 **3. Import it**
 
@@ -66,20 +68,7 @@ import 'package:f_logs/f_logs.dart';
 How to use
 ----------
 
-Log files are exported on storage directory so it's very important to add these permissions to your project's manifest file first.
-
-**Android**
-```
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-```
-**iOS**
-```
-<key>NSPhotoLibraryAddUsageDescription</key>
-<string>FLogs would like to save photos from the app to your gallery</string>
-<key>NSPhotoLibraryUsageDescription</key>
-<string>FLogs would like to access your photo gallery for uploading images to the app</string>
-```
+Log files are exported to app-specific directories (the app's external files directory on Android, the documents directory on iOS), so no storage permissions or `Info.plist` usage descriptions are required.
 
 To save logs, simply call any of the method mentioned below:
 

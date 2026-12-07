@@ -194,7 +194,7 @@ class FLog {
     _getAllLogs().then((logs) {
       var buffer = StringBuffer();
 
-      if (logs.length > 0) {
+      if (logs.isNotEmpty) {
         logs.forEach((log) {
           buffer.write(Formatter.format(log, _config));
         });
@@ -365,7 +365,6 @@ class FLog {
   ///
   /// Returns the default configuration
   static LogsConfig getDefaultConfigurations() {
-    assert(_config != null);
     return _config;
   }
 
@@ -471,25 +470,20 @@ class FLog {
   /// _writeLogs
   ///
   /// This will write logs to local database
-  static _writeLogs(Log log) async {
+  static Future<void> _writeLogs(Log log) async {
     //check to see if user provides a valid configuration and logs are enabled
     //if not then don't do anything
     if (_isLogsConfigValid()) {
       // skip write logs when log level is to low or
       // active log level is not in enabled log levels
-      if (_config.activeLogLevel != null) {
-        // skip write logs when log level is to low
-        if (LogLevel.values.indexOf(_config.activeLogLevel) <=
-                LogLevel.values.indexOf(log.logLevel!) &&
-            _config.logLevelsEnabled.contains(_config.activeLogLevel)) {
-          //check to see if logcat debugging is enabled
-          if (_config.isDebuggable) {
-            print(Formatter.format(log, _config));
-          }
-          await _flogDao.insert(log);
+      if (LogLevel.values.indexOf(_config.activeLogLevel) <=
+              LogLevel.values.indexOf(log.logLevel!) &&
+          _config.logLevelsEnabled.contains(_config.activeLogLevel)) {
+        //check to see if logcat debugging is enabled
+        if (_config.isDebuggable) {
+          print(Formatter.format(log, _config));
         }
-      } else {
-        throw Exception(Constants.EXCEPTION_NULL_LOGS_LEVEL);
+        await _flogDao.insert(log);
       }
     } else {
       throw Exception(Constants.EXCEPTION_NOT_INIT);
@@ -500,7 +494,7 @@ class FLog {
   ///
   /// This will check if user provided any configuration and logs are enabled
   /// if yes, then it will return true else it will return false
-  static _isLogsConfigValid() {
-    return _config != null && _config.isLogsEnabled;
+  static bool _isLogsConfigValid() {
+    return _config.isLogsEnabled;
   }
 }

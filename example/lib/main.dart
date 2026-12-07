@@ -1,14 +1,13 @@
 import 'package:f_logs/f_logs.dart';
 import 'package:flutter/material.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:sembast/sembast.dart';
 
 void main() {
   init();
-  runApp(HomePage());
+  runApp(const HomePage());
 }
 
-init() {
+void init() {
   /// Configuration example 1
 //  LogsConfig config = LogsConfig()
 //    ..isDebuggable = true
@@ -63,20 +62,13 @@ class CustomFormatter {
 }
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  //runtime permission
-  final Permission _permissionGroup = Permission.storage;
-
-  @override
-  void initState() {
-    super.initState();
-    requestPermission(_permissionGroup);
-  }
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -98,14 +90,14 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildTextField() {
+  Widget _buildTextField() {
     return CircularProgressIndicator();
 //    return TextFormField(
 //      decoration: InputDecoration(hintText: "Enter text"),
 //    );
   }
 
-  _buildRow1(BuildContext context) {
+  Widget _buildRow1(BuildContext context) {
     return Row(
       children: <Widget>[
         _buildButton("Log Event", () {
@@ -123,7 +115,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildRow2() {
+  Widget _buildRow2() {
     return Row(
       children: <Widget>[
         _buildButton("Export Logs", () {
@@ -137,7 +129,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildRow3() {
+  Widget _buildRow3() {
     return Row(
       children: <Widget>[
         _buildButton("Print File Logs", () {
@@ -161,7 +153,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildRow4() {
+  Widget _buildRow4() {
     return Row(
       children: <Widget>[
         _buildButton("Log Event with StackTrace", () {
@@ -184,13 +176,13 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  _buildButton(String title, VoidCallback onPressed) {
+  Widget _buildButton(String title, VoidCallback onPressed) {
     return Expanded(
       child: MaterialButton(
         onPressed: onPressed,
-        child: Text(title),
         textColor: Colors.white,
         color: Colors.blueAccent,
+        child: Text(title),
       ),
     );
   }
@@ -258,7 +250,4 @@ class _HomePageState extends State<HomePage> {
       dataLogType: "Trace (the type could be anything)",
     );
   }
-
-  //permission methods:---------------------------------------------------------
-  Future<void> requestPermission(Permission permission) => permission.request();
 }

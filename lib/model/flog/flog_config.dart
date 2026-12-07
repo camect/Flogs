@@ -1,6 +1,6 @@
 import 'package:f_logs/f_logs.dart';
 
-typedef String? StackTraceFormatter(StackTrace stackTrace);
+typedef StackTraceFormatter = String? Function(StackTrace stackTrace);
 
 class LogsConfig {
   /// print logs in Logcat
