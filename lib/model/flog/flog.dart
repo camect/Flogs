@@ -387,28 +387,30 @@ class FLog {
       String? dataLogType,
       StackTrace? stacktrace) {
 
-    // This variable can be ClassName.MethodName or only a function name, when it doesn't belong to a class, e.g. main()
-    var member = Trace.current().frames[2].member!;
+    if (className == null || methodName == null) {
+      // This variable can be ClassName.MethodName or only a function name, when it doesn't belong to a class, e.g. main()
+      final member = Trace.current().frames[2].member!;
 
-    //check to see if className is not provided
-    //then its already been taken from calling class
-    if (className == null) {
-      // If there is a . in the member name, it means the method belongs to a class. Thus we can split it.
-      if(member.contains(".")) {
-        className = member.split(".")[0];
-      } else {
-        className = "";
+      //check to see if className is not provided
+      //then its already been taken from calling class
+      if (className == null) {
+        // If there is a . in the member name, it means the method belongs to a class. Thus we can split it.
+        if (member.contains(".")) {
+          className = member.split(".")[0];
+        } else {
+          className = "";
+        }
       }
-    }
 
-    //check to see if methodName is not provided
-    //then its already been taken from calling class
-    if (methodName == null) {
-      // If there is a . in the member name, it means the method belongs to a class. Thus we can split it.
-      if(member.contains(".")) {
-        methodName = member.split(".")[1];
-      } else {
-        methodName = member;
+      //check to see if methodName is not provided
+      //then its already been taken from calling class
+      if (methodName == null) {
+        // If there is a . in the member name, it means the method belongs to a class. Thus we can split it.
+        if (member.contains(".")) {
+          methodName = member.split(".")[1];
+        } else {
+          methodName = member;
+        }
       }
     }
 
