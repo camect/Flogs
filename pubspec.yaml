@@ -1,6 +1,6 @@
 name: f_logs
 description: FLog provides quick &amp; simple logging solution. All logs are saved to the DB which can then be exported in files.
-version: 2.1.0
+version: 3.1.0
 homepage: https://github.com/zubairehman/Flogs
 
 environment:
